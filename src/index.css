@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  * {
+    @apply border-concrete-200 dark:border-gunmetal-800;
+  }
+}
+
+/* Custom compact scrollbars for industrial workspace density */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-concrete-300 dark:bg-gunmetal-700 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-concrete-400 dark:bg-gunmetal-600;
+}
+
+/* Print styling for quotes, invoices, measurement sheets, and reports */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
